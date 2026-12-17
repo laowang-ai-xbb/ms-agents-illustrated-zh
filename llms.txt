@@ -1,0 +1,39 @@
+# 微软教你造 AI 智能体（AI Agents for Beginners 图解版）
+
+> 微软《AI Agents for Beginners》官方中文原文的零基础图解教程。19 课重组为 14 节课，86 张术语白话卡，82 道自测题，单文件 HTML，双端适配，离线可用。
+
+- **在线阅读**: https://laowang-ai-xbb.github.io/ms-agents-illustrated-zh/
+- **原作**: https://github.com/microsoft/ai-agents-for-beginners
+- **中文原文**: https://github.com/microsoft/ai-agents-for-beginners/tree/main/translations/zh-CN
+- **作者**: 老王AI瞎bb (https://github.com/laowang-ai-xbb)
+- **协议**: MIT（原课程版权归 Microsoft）
+- **语言**: 简体中文
+- **难度**: 零基础，不要求编程经验
+
+## 课程结构
+
+### 起步 · 认识智能体
+- c0 先说人话：学完这门课你能干什么
+- c1 什么样才算 AI 智能体
+- c2 框架怎么选：自己搭还是用托管
+- c3 好智能体的三条用户体验原则
+
+### 核心 · 让智能体会干活
+- c4 给模型一张工具菜单：函数调用
+- c5 会反复查资料的执行者与检查者
+- c6 让它可靠：五类风险与人工把关
+- c7 把大目标拆成小任务，再派给对的人
+
+### 进阶 · 团队与自我改进
+- c8 一支智能体团队，比一个人硬扛更稳
+- c9 会回头检查自己的智能体
+- c10 装上行车记录仪和体检表
+- c11 三种协议：工具、同伴与网站
+- c12 别把什么都塞进脑子里：上下文与记忆
+
+### 收尾 · 上线与治理
+- c13 从能跑通到放心上线：最后五块拼图
+
+## 核心概念
+
+AI Agent（智能体）, LLM + State + Tools, environment（环境）, sensor（传感器）, actuator（执行器）, Microsoft Agent Framework（MAF）, Foundry Agent Service, orchestration（编排）, prompt agent（提示代理）, hosted agent（托管代理）, tool use（工具使用）, function calling（函数调用）, @tool, MCPStreamableHTTPTool, Agentic RAG, actor-critic（执行者-检查者）, NL2SQL, minimum privilege（最小权限）, human-in-the-loop（人在回路）, planning（规划）, task decomposition（任务分解）, structured output（结构化输出）, Magentic One, multi-agent（多智能体）, group chat（群聊）, hand-off（任务交接）, filtering（协同过滤）, metacognition（元认知）, observability（可观测性）, trace / span（跟踪与跨度）, OpenTelemetry, offline evaluation（离线评估）, MCP, A2A, NLWeb, context engineering（上下文工程）, context poisoning（上下文中毒）, Mem0, Cognee, episodic memory（情节记忆）, CUA（计算机使用代理）, Browser-Use, Playwright, CDP, Foundry Local, Qwen, SLM, Chroma, cryptographic receipt（加密回执）, Ed25519, JCS, SHA-256, hash chain（哈希链）
