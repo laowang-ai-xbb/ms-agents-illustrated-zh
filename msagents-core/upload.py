@@ -151,6 +151,8 @@ if __name__ == "__main__":
         ("ghpath.py", "msagents-core/ghpath.py", "chore: GitHub mark 渲染器"),
         ("gh-mark-official.png", "msagents-core/gh-mark-official.png", "chore: 官方 GitHub mark 缓存"),
         ("make_assets.py", "msagents-core/make_assets.py", "chore: 图标封面生成"),
+        ("make_microsoft_assets.py", "msagents-core/make_microsoft_assets.py", "chore: Fluent 图标封面生成器"),
+
         ("pack.py", "msagents-core/pack.py", "chore: 打包脚本"),
         ("verify.cjs", "msagents-core/verify.cjs", "chore: 回归测试"),
         ("upload.py", "msagents-core/upload.py", "chore: 上传器超时重试与失败退出"),
