@@ -94,20 +94,31 @@ def ensure_repo():
 
 def upload(local, remote, message):
     remote_q = urllib.parse.quote(remote)
-    sha = None
-    status, current = api(API + "/" + remote_q)
-    if status == 200:
-        sha = current.get("sha")
     with open(os.path.join(WS, local), "rb") as file:
         content = base64.b64encode(file.read()).decode("ascii")
-    data = {"message": message, "content": content, "branch": "main"}
-    if sha:
-        data["sha"] = sha
-    status, response = api(API + "/" + remote_q, "PUT", data)
-    ok = status in (200, 201)
-    print(("%s [%s] %s" % ("OK " if ok else "ERR", status, remote)), flush=True)
-    if not ok:
-        print("   ", json.dumps(response, ensure_ascii=False)[:400], flush=True)
+    status, response = 502, {"message": "no attempt"}
+    for attempt in range(6):
+        sha = None
+        cur_status, current = api(API + "/" + remote_q)
+        if cur_status == 200:
+            sha = current.get("sha")
+        data = {"message": message, "content": content, "branch": "main"}
+        if sha:
+            data["sha"] = sha
+        status, response = api(API + "/" + remote_q, "PUT", data)
+        if status in (200, 201):
+            print("OK  [%s] %s" % (status, remote), flush=True)
+            return status, remote
+        msg = response.get("message", "") if isinstance(response, dict) else str(response)
+        if status == 422 and "sha" in msg:
+            time.sleep(1 + attempt)
+            continue
+        if status >= 500:
+            time.sleep(1 + attempt)
+            continue
+        break
+    print("ERR [%s] %s" % (status, remote), flush=True)
+    print("   ", json.dumps(response, ensure_ascii=False)[:400], flush=True)
     return status, remote
 
 
