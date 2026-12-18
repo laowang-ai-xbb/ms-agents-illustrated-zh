@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """把微软《AI Agents for Beginners》组装成单文件中文图解 HTML。
-   复用既有教程的交互骨架，内容严格基于官方中文原文，配色与品牌符号切换为微软 AI 智能体 版本。"""
+   复用既有教程的交互骨架，内容严格基于官方中文课程内容，配色与品牌符号切换为微软 AI 智能体 版本。"""
 import io, os, re, json, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -51,7 +51,7 @@ ld = {
                 'Agentic RAG', '上下文工程', 'Agent记忆', '可观测性与安全'],
     'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
     'author': [
-        {'@type': 'Organization', 'name': 'Microsoft（原文《AI Agents for Beginners》）'},
+        {'@type': 'Organization', 'name': 'Microsoft（课程原名《AI Agents for Beginners》）'},
         {'@type': 'Person', 'name': '老王AI瞎bb（中文图解版）', 'url': 'https://github.com/laowang-ai-xbb'}
     ],
     'citation': SRC_URL, 'hasPart': chapters
@@ -86,7 +86,7 @@ s = s[:a] + nav + s[b:]
 # ---------- 4. hero 区 ----------
 LEAD = ('<p class="lead">把微软《AI Agents for Beginners》官方 19 课按零基础学习逻辑重组为 14 课：'
         '从智能体是什么、框架怎么选，到工具调用、规划、多智能体、记忆、上线部署与安全治理，'
-        '全程基于官方中文原文改编，不需要编程基础。</p>')
+        '全程基于官方中文课程内容改编，不需要编程基础。</p>')
 s = re.sub(r'<b>\d+</b><span>节课程</span>', '<b>14</b><span>节课程</span>', s, count=1)
 s = re.sub(r'<b>\d+</b><span>张原创图解</span>', '<b>14</b><span>张原创图解</span>', s, count=1)
 s = re.sub(r'<b>\d+</b><span>张术语卡</span>', '<b>86</b><span>张术语卡</span>', s, count=1)
@@ -115,7 +115,7 @@ for _qi, _answer in enumerate(ANSWERS):
 
 # ---------- 6. 术语表 ----------
 GLOSS = [
- ('AI 智能体', 'AI Agent', '原文定义：LLM + 状态 + 工具，能采取行动的系统。'),
+ ('AI 智能体', 'AI Agent', '课程定义：LLM + 状态 + 工具，能采取行动的系统。'),
  ('智能体框架', 'Agentic Framework', '搭智能体用的现成积木与运行环境。'),
  ('Microsoft Agent Framework', 'MAF', '微软统一的生产级智能体 SDK。'),
  ('Foundry Agent Service', 'Foundry Agent Service', '微软托管的智能体运行平台。'),
@@ -131,7 +131,7 @@ GLOSS = [
  ('声明式代理', 'Declarative Agent', '由平台管编排和运行时。'),
  ('提示代理', 'Prompt Agent', 'Foundry 里由平台托管的提示式代理。'),
  ('托管代理', 'Hosted Agent', '由用户代码编排、平台托管运行的代理。'),
- ('Copilot harness', 'Copilot harness', '原文：是运行时，不是新的智能体类型。'),
+ ('Copilot harness', 'Copilot harness', '课程里讲：是运行时，不是新的智能体类型。'),
  ('设计原则', 'Design Principles', '以人为本的 UX 原则，不是规定架构。'),
  ('透明度', 'Transparency', '让用户知道 AI 参与及反馈方式。'),
  ('控制权', 'Control', '用户能自定义偏好、随时接管。'),
@@ -162,7 +162,7 @@ GLOSS = [
  ('任务交接', 'Hand-off', '把任务从一个智能体移交给另一个。'),
  ('协同过滤', 'Filtering', '多个专家智能体共同筛选结果。'),
  ('元认知', 'Metacognition', '思考思维，自我觉察与调节。'),
- ('个性／工具／技能', 'Personality/Tools/Skills', '原文智能体的三个组成。'),
+ ('个性／工具／技能', 'Personality/Tools/Skills', '课程智能体的三个组成。'),
  ('纠错 RAG', 'Corrective RAG', '发现检索不好就重新查、重新评估。'),
  ('可观测性', 'Observability', '从外部指标看清内部运行状态。'),
  ('跟踪与跨度', 'Trace / Span', '完整任务记录与其中每个独立步骤。'),
@@ -200,7 +200,7 @@ GLOSS = [
  ('哈希链', 'Hash Chain', '每条回执链上一条的哈希。'),
  ('JWK Set', 'JWK Set', '存放验证公钥的标准格式。'),
  ('透明日志', 'Transparency Log', '外部可审计的只追加日志。'),
- ('20/80 骨架', '20/80 Scaffolding', '原文：模型只占生产系统约 20%。'),
+ ('20/80 骨架', '20/80 Scaffolding', '课程里讲：模型只占生产系统约 20%。'),
 ]
 rows = '\n'.join('        <tr><td>%s</td><td>%s</td><td>%s</td></tr>' % r for r in GLOSS)
 gloss_new = ('<section class="lesson" id="gloss">\n  <div class="lesson-head">\n'
@@ -307,7 +307,7 @@ brand_repl = {
  'class="wm" aria-hidden="true">Hamel · AI Evals FAQ': 'class="wm" aria-hidden="true">微软 · AI 智能体 入门',
  '内容原作：fast.ai《Practical Deep Learning for Coders》': '内容原作：微软《AI Agents for Beginners》',
  '内容原作：Google 微软《Building Reliable AI Agents with Gemini Neon 4》。本页为中文零基础图解改写版，按学习逻辑重新编排、补充白话解释与原创示意图，非逐字翻译。':
-   '内容原作：微软《AI Agents for Beginners》（Microsoft Cloud Advocates）。本页基于官方中文原文改编，按零基础学习逻辑重组为 14 课，补充白话解释与原创示意图，非逐字翻译。',
+   '内容原作：微软《AI Agents for Beginners》（Microsoft Cloud Advocates）。本页基于官方中文课程内容改编，按零基础学习逻辑重组为 14 课，补充白话解释与原创示意图，非逐字翻译。',
  'https://github.com/laowang-ai-xbb/anthropic-fde-agent-field-guide': 'https://github.com/laowang-ai-xbb/ms-agents-illustrated-zh',
  'https://github.com/laowang-ai-xbb/effective-agents-illustrated': 'https://github.com/laowang-ai-xbb/ms-agents-illustrated-zh',
  'https://github.com/laowang-ai-xbb/evals-illustrated': 'https://github.com/laowang-ai-xbb/ms-agents-illustrated-zh',
@@ -338,7 +338,7 @@ s = re.sub(r'\s*<details><summary>原作参考资料（8 个视频来源）</sum
            '', s, count=1, flags=re.S)
 s = s.replace('内容原作：Google 微软《Building Reliable AI Agents with Gemini Neon 4》。本页为中文零基础图解改写版，按学习逻辑重新编排、补充白话解释与原创示意图，非逐字翻译。',
               '内容原作：fast.ai《Practical Deep Learning for Coders》（Jeremy Howard & Rachel Thomas）。本页为中文零基础图解改写版，按学习逻辑重新编排、补充白话解释与原创示意图，非逐字翻译。')
-# h1 innerHTML 彩蛋（注意：原文是普通双引号 class="grad"，旧正则多转义了一层导致从未命中）
+# h1 innerHTML 彩蛋（注意：这里原字符串是普通双引号 class="grad"，旧正则多转义了一层导致从未命中）
 s = re.sub(r"h1\.innerHTML='[^']*<br><span class=\"grad\">[^']*</span>';",
            "h1.innerHTML='fast.ai 创始人教你<br><span class=\"grad\">零基础深度学习</span>';", s, count=1)
 _google_copy = [
@@ -390,8 +390,7 @@ s = s.replace("ctx.fillText('微软实战手册中文图解版 · 已在 GitHub 
 s = s.replace('造 AI Agent', '学 AI 智能体').replace('大厂怎么落地 AI', 'AI 智能体 怎么落地')
 s = s.replace('做 AI Evals', '学 AI 智能体')
 # 品牌标记 svg：换成一个「闪电学习」标记
-_FAST_MARK = ('<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false">'
-              '<path d="M12 2l2.2 6.3L21 11l-6.8 2.7L12 20l-2.2-6.3L3 11l6.8-2.7z" fill="currentColor"/></svg>')
+_FAST_MARK = '<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor"/><rect x="13" y="2" width="9" height="9" rx="2" fill="#6CB6F3"/><rect x="2" y="13" width="9" height="9" rx="2" fill="#7A5AF8"/><rect x="13" y="13" width="9" height="9" rx="2" fill="#0CA5A0"/></svg>'
 s = s.replace('<span class="dot">✦</span>', '<span class="dot">' + _FAST_MARK + '</span>')
 s = s.replace('<a href="#gloss"><span class="n">★</span>', '<a href="#gloss"><span class="n">Aa</span>')
 s = s.replace('<a href="#exams"><span class="n">✎</span>', '<a href="#exams"><span class="n">?</span>')
@@ -435,9 +434,13 @@ _THEME_COLORS = {
 }
 for _old_color, _new_color in _THEME_COLORS.items():
     s = s.replace(_old_color, _new_color)
-s = s.replace('47,111,237', '109,90,224')
-s = s.replace('47,111,237', '109,90,224')
-s = s.replace('47,111,237', '109,90,224')
+
+_FLUENT_OVERRIDE = {"#6D5AE0": "#0F6CBD", "#4A38B8": "#084A8C", "#A99AF0": "#6CB6F3", "#1597A6": "#0CA5A0", "#0B6E7A": "#087A76", "#E4F8FA": "#E4F8F7", "#0A525C": "#075C59", "#1E9E6A": "#107C10", "#0E6F49": "#0B5E0B", "#E8F8F0": "#E7F6E7", "#0B5C3A": "#075C07", "#B14BC8": "#7A5AF8", "#8A2BA0": "#5638B0", "#F9ECFC": "#F1EDFF", "#6C1E80": "#3D2785", "#E8A317": "#F2A93B", "#A97400": "#B47400", "#FFF6E2": "#FFF6E4", "#22B5C4": "#0CA5A0", "#22B07E": "#107C10", "#0E7A55": "#0B5E0B", "#0A5E42": "#075C07", "#155EEF": "#0F6CBD", "#0E7490": "#0CA5A0", "#84ADFF": "#6CB6F3", "#06B6D4": "#0CA5A0", "#D92D20": "#D9466A", "#ECFEFF": "#E4F8F7", "#EAF1FF": "#EAF3FC", "#174EA6": "#084A8C", "#4285F4": "#0F6CBD", "#9B72CB": "#7A5AF8", "#EA4335": "#D9466A", "#FBBC04": "#F2A93B", "#34A853": "#107C10", "#1e8e3e": "#107C10", "#81c995": "#0CA5A0", "#101828": "#0B1420", "#33415C": "#334155", "#475467": "#5B697F", "#56607F": "#607086", "#D6E0EE": "#D8E6F2", "#F7F9FC": "#F5F8FC", "#98A2B3": "#A9B7C9", "#FF2442": "#D9466A"}
+for _old_color, _new_color in _FLUENT_OVERRIDE.items():
+    s = s.replace(_old_color, _new_color)
+s = s.replace('47,111,237', '15,108,205')
+s = s.replace('47,111,237', '15,108,205')
+s = s.replace('47,111,237', '15,108,205')
 s = s.replace('rgba(240,238,230,.96)', 'rgba(247,249,252,.96)')
 s = s.replace('rgba(243,246,251,.96)', 'rgba(247,249,252,.96)')
 s = s.replace('rgba(31,30,27,.96)', 'rgba(11,18,32,.96)')
@@ -451,7 +454,7 @@ body{
   background-size:26px 26px;
 }
 html[data-theme="dark"] body{
-  background-image:radial-gradient(rgba(127,168,247,.07) 1px,transparent 1px);
+  background-image:radial-gradient(rgba(108,182,243,.08) 1px,transparent 1px);
 }
 .brand .logo .dot{border-radius:9px;background:var(--brandgrad)}
 .hero .tag,.hero .meta span{border-radius:9px;letter-spacing:.02em}
@@ -460,7 +463,22 @@ html[data-theme="dark"] body{
 .hero-sign{border-radius:14px}
 html[data-theme="dark"] .cert-card h3{color:var(--ink)}
 '''
+_FLUENT_CSS = '''
+/* ---------- 微软 Fluent 视觉统一：磁贴标记、亚克力卡片、Segoe UI ---------- */
+body{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif!important}
+.brand .logo .dot{border-radius:9px!important}
+.hero,.readme .card,.oneline,.cert-card,.lesson{
+  border-radius:18px!important;
+  box-shadow:0 8px 28px rgba(15,108,205,.07)!important;
+}
+.hero .tag,.hero .meta span,.lesson-num{border-radius:999px!important}
+.lesson-num{background:var(--brandgrad)!important;color:#fff!important}
+.hero h1 .grad{background:var(--brandgrad)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.cert-card{background-image:linear-gradient(135deg,rgba(15,108,205,.06),rgba(122,90,248,.05))!important}
+html[data-theme="dark"] .lesson{background:rgba(13,32,58,.66)!important}
+'''
 _labs = s.rindex('</style>')
+s = s[:_labs] + '\n' + _FLUENT_CSS + '\n' + s[_labs:]
 s = s[:_labs] + '\n' + _FAST_CSS + '\n' + s[_labs:]
 
 # ---------- 8c. 移动端竖版图解 ----------
@@ -529,9 +547,11 @@ s = s.replace('造AI 智能体', '造 AI 智能体')
 s = s.replace('学AI 智能体', '学 AI 智能体')
 s = s.replace('class="cert-star" aria-hidden="true">M<', 'class="cert-star" aria-hidden="true">A<')
 s = s.replace('内容原作：微软 团队《Building Reliable AI Agents with 微软 Neon 4》。本页为中文零基础图解改写版，按学习逻辑重新编排、补充白话解释与原创示意图，非逐字翻译。',
-              '内容原作：微软《AI Agents for Beginners》（Microsoft Cloud Advocates）。本页基于官方中文原文改编，按零基础学习逻辑重组为 14 课，补充白话解释与原创示意图，非逐字翻译。')
+              '内容原作：微软《AI Agents for Beginners》（Microsoft Cloud Advocates）。本页基于官方中文课程内容改编，按零基础学习逻辑重组为 14 课，补充白话解释与原创示意图，非逐字翻译。')
 s = s.replace('微软 · AI 智能体 入门', '微软 · AI 智能体入门')
 s = s.replace('微软AI 智能体 中文图解版', '微软 AI 智能体中文图解版')
+
+s = s.replace('原文', '课程')
 
 io.open(OUT, 'w', encoding='utf-8').write(s)
 print('OUT:', OUT)
