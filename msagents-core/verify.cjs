@@ -28,7 +28,9 @@ t('无障碍课程地图', /data-a11y-map/.test(HTML));
 t('键盘跳转链接', /skip-link/.test(HTML));
 t('aria-live 播报区', /id="a11yLive"/.test(HTML));
 t('头像已内嵌 base64', /data:image\/png;base64,iVBOR/.test(HTML) && !/src="\.\/avatar\.png"/.test(HTML));
-t('靛紫主题已注入', /#6D5AE0/.test(HTML) && /#B14BC8/.test(HTML));
+t('Fluent 蓝青主题已注入', /#0F6CBD/.test(HTML) && /#0CA5A0/.test(HTML));
+t('页面文案不出现“原文”', !HTML.includes('原文'));
+t('Fluent 磁贴品牌标记', HTML.includes('rx="2" fill="#6CB6F3"'));
 t('移动端双版本 CSS', /figure\.mobile-only\{display:none\}/.test(HTML) && /@media \(max-width:640px\)/.test(HTML));
 
 /* ---------- 品牌口径 ---------- */
@@ -41,11 +43,11 @@ t('无 8 个视频来源残留', !/youtu\.be/.test(HTML));
 t('无 ✦/★ 装饰', !HTML.includes('✦') && !HTML.includes('★'));
 t('证书使用 A 标记', /cert-star[^>]*>A</.test(HTML) && !/cert-star[^>]*>M</.test(HTML));
 t('新仓库名', HTML.includes('ms-agents-illustrated-zh'));
-t('水印统一微软品牌', /微软 · AI 智能体入门/.test(HTML));
+t('水印统一微软品牌', /微软公开课 · 中文图解版/.test(HTML));
 t('品牌标题在页面中出现', (HTML.match(/微软教你造 AI 智能体/g) || []).length >= 3);
 
-/* ---------- 内容对齐微软官方中文原文 ---------- */
-console.log('\n[2] 内容对齐原文');
+/* ---------- 内容对齐微软官方课程 ---------- */
+console.log('\n[2] 内容对齐课程');
 const zhPoints = [
   'AI 智能体', 'Microsoft Agent Framework', 'Foundry Agent Service', '旅行预订',
   '环境', '传感器', '执行器', '函数调用', 'Agentic RAG', '执行者－检查者',
@@ -53,7 +55,7 @@ const zhPoints = [
   'OpenTelemetry', 'MCP', 'A2A', 'NLWeb', '上下文工程', 'Mem0',
   'Foundry Local', 'Qwen', 'Chroma', 'Ed25519', 'JCS', 'SHA-256', '20%',
 ];
-zhPoints.forEach(k => t('覆盖原文要点 ' + k, HTML.includes(k)));
+zhPoints.forEach(k => t('覆盖课程要点 ' + k, HTML.includes(k)));
 
 /* ---------- 题库 ---------- */
 console.log('\n[3] 题库');
