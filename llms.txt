@@ -1,10 +1,10 @@
 # 微软教你造 AI 智能体（AI Agents for Beginners 图解版）
 
-> 微软《AI Agents for Beginners》官方中文原文的零基础图解教程。19 课重组为 14 节课，86 张术语白话卡，82 道自测题，单文件 HTML，双端适配，离线可用。
+> 微软《AI Agents for Beginners》官方中文课程内容的零基础图解教程。19 课重组为 14 节课，86 张术语白话卡，82 道自测题，单文件 HTML，双端适配，离线可用。
 
 - **在线阅读**: https://laowang-ai-xbb.github.io/ms-agents-illustrated-zh/
 - **原作**: https://github.com/microsoft/ai-agents-for-beginners
-- **中文原文**: https://github.com/microsoft/ai-agents-for-beginners/tree/main/translations/zh-CN
+- **中文课程**: https://github.com/microsoft/ai-agents-for-beginners/tree/main/translations/zh-CN
 - **作者**: 老王AI瞎bb (https://github.com/laowang-ai-xbb)
 - **协议**: MIT（原课程版权归 Microsoft）
 - **语言**: 简体中文
