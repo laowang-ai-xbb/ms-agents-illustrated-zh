@@ -2,7 +2,7 @@
 
 # 微软教你造 AI 智能体
 
-**基于微软《AI Agents for Beginners》官方中文原文（19 课），重组为零基础也能跟走的 14 节中文图解课。**
+**基于微软《AI Agents for Beginners》官方中文课程内容（19 课），重组为零基础也能跟走的 14 节中文图解课。**
 
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![format](https://img.shields.io/badge/format-Interactive%20HTML-orange)](https://laowang-ai-xbb.github.io/ms-agents-illustrated-zh/)
@@ -29,9 +29,9 @@
 
 ## 内容来源
 
-所有课程正文均改编自官方仓库 `microsoft/ai-agents-for-beginners` 的 `translations/zh-CN/` 中文原文，保留原文的模型名、框架名、术语、案例与关键数字，不是根据大纲自拟。图解、比喻与自测题为中文零基础学习者补充。
+所有课程正文均改编自官方仓库 `microsoft/ai-agents-for-beginners` 的 `translations/zh-CN/` 中文课程，保留课程中的模型名、框架名、术语、案例与关键数字，不是根据大纲自拟。图解、比喻与自测题为中文零基础学习者补充。
 
-- 官方原文：https://github.com/microsoft/ai-agents-for-beginners
+- 官方课程里讲：https://github.com/microsoft/ai-agents-for-beginners
 - 中文译文：https://github.com/microsoft/ai-agents-for-beginners/tree/main/translations/zh-CN
 
 ## 这份教程讲什么？
@@ -45,7 +45,7 @@
 
 ## 为什么值得读
 
-- **官方原文改编**：基于微软公开课官方中文版，不是根据大纲编写
+- **官方课程改编**：基于微软公开课官方中文版，不是根据大纲编写
 - **零基础友好**：每个黑话都有白话卡，每张图都有生活化比喻
 - **双端阅读体验**：每张图解都提供 PC 横版和手机竖版
 - **边学边测**：14 道课内自测 + 68 道章节题 + 全书测试，学完可领结课证书
@@ -78,9 +78,9 @@ ms-agents-illustrated-zh/
 
 **需要编程基础吗？** 不需要。所有专业名词都有大白话解释，图解承担主要讲解任务。
 
-**AI 智能体是什么？** 按原文公式：LLM + 状态 + 工具。给会聊天的模型加上记忆和能动手的工具，它就能自己查资料、订票、改计划，而不只是回答问题。
+**AI 智能体是什么？** 按课程公式：LLM + 状态 + 工具。给会聊天的模型加上记忆和能动手的工具，它就能自己查资料、订票、改计划，而不只是回答问题。
 
-**内容是最新的吗？** 基于官方仓库当前 19 课中文原文改编，覆盖 MAF、Foundry、MCP、A2A、上下文工程、Foundry Local 与加密回执等新主题。
+**内容是最新的吗？** 基于官方仓库当前 19 课中文课程改编，覆盖 MAF、Foundry、MCP、A2A、上下文工程、Foundry Local 与加密回执等新主题。
 
 **可以商用或二次传播吗？** 可以，MIT 协议。原课程版权归 Microsoft。
 
